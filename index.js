@@ -11,6 +11,9 @@ connectDB();
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 
+app.get("/", async (req, res) => {
+  res.send("Server is running live on AWS");
+});
 
 const PORT = process.env.PORT || 80;
 app.listen(PORT, () => {
